@@ -1,0 +1,7 @@
+interface:
+  display_name: "ECC for Codex"
+  short_description: "Install, verify, and operate ECC in Codex CLI"
+  brand_color: "#E07856"
+  default_prompt: "Use $ecc-codex to configure, verify, or troubleshoot ECC in Codex CLI."
+policy:
+  allow_implicit_invocation: true

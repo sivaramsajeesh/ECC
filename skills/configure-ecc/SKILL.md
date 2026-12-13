@@ -23,6 +23,9 @@ commands below instead.
   map ECC's four Claude hook profiles onto Codex.
 - In Kimi, install the project surface under `./.kimi-code`. Kimi does not
   provide ECC's Claude lifecycle-hook profiles.
+- In Antigravity 2.0, install the project surface under `./.agents/`. Antigravity
+  uses `.antigravity-plugin/hooks.json` (`ecc-guardrails`) rather than Claude's
+  four hook profiles.
 - If the harness is uncertain, state the detected evidence and ask which
   harness to configure before running a mutating command.
 
@@ -204,3 +207,30 @@ npx --yes --package ecc-universal ecc welcome --action configured
 ```
 
 Do not claim that Kimi installed or configured ECC lifecycle hooks.
+
+## Antigravity 2.0: install the project surface
+
+State the capability summary before confirmation: destination `./.agents/`
+(`rules/`, `workflows/`, `skills/`, `agents/`); do not ask the Claude scope or
+four-profile hook questions. Preview first:
+
+```bash
+npx --yes --package ecc-universal ecc install --profile minimal --target antigravity --dry-run
+```
+
+Show one confirmation for that project destination, then apply the identical
+command without `--dry-run`. Verify with:
+
+```bash
+npx --yes --package ecc-universal ecc doctor --target antigravity
+```
+
+Only after doctor succeeds and `.agents/ecc-install-state.json` is verified,
+render:
+
+```bash
+npx --yes --package ecc-universal ecc welcome --action configured
+```
+
+Remind the user to start a new Antigravity conversation so the updated skill
+inventory is loaded.
